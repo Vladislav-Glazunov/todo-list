@@ -7,6 +7,7 @@ class Tag(models.Model):
     def __str__(self):
         return self.title
 
+
 class Task(models.Model):
     content = models.TextField()
     created_time = models.DateTimeField(auto_now_add=True)
