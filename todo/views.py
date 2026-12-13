@@ -33,11 +33,7 @@ class ChangeTaskStatusView(generic.View):
 
     def post(self, request, pk):
         task = get_object_or_404(Task, pk=pk)
-        if not task.done:
-            task.done = True
-        else:
-            task.done = False
-
+        task.done = not task.done
         task.save()
         return redirect(reverse_lazy("todo:index"))
 
