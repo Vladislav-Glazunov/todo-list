@@ -7,6 +7,7 @@ class TaskForm(forms.ModelForm):
     tags = forms.ModelMultipleChoiceField(
         widget=forms.CheckboxSelectMultiple,
         queryset=Tag.objects.all(),
+        required=False,
     )
     deadline = forms.DateTimeField(
         widget=forms.DateTimeInput(

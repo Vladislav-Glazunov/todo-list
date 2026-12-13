@@ -13,10 +13,10 @@ class Task(models.Model):
     created_time = models.DateTimeField(auto_now_add=True)
     deadline = models.DateTimeField(blank=True, null=True)
     done = models.BooleanField(default=False)
-    tags = models.ManyToManyField(Tag, related_name="tasks")
+    tags = models.ManyToManyField(Tag, blank=True, related_name="tasks")
 
     class Meta:
         ordering = ["done", "-created_time"]
 
     def __str__(self):
-        return f"{self.content} {self.done} {self.created_time}"
+        return self.content
