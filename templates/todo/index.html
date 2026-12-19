@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="container-fluid">
+    <div class="col-sm d-flex justify-content-between">
+      <h1>TODO list</h1>
+      <p>
+        <a href="{% url 'todo:task-create' %}" class="btn btn-primary link-to-page">
+        Add task
+        </a>
+      </p>
+    </div>
+    <br>
+    {% if task_list %}
+      <div class="col-sm">
+        {% for task in task_list %}
+          <div class="d-flex d-inline justify-content-between">
+            <h4>
+              {{task.content}}
+              {% if task.done %}
+                <span class="text-success">Done</span>
+              {% else %}
+                <span class="text-danger">Not done</span>
+              {% endif %}
+            </h4>
+            <form action="{% url 'todo:change-task-status' pk=task.id %}" method="post">
+              {% csrf_token %}
+              {% if task.done %}
+                <button type="submit" class="btn btn-secondary">Undo</button>
+              {% else %}
+                <button type="submit" class="btn btn-success">Complete</button>
+              {% endif %}
+            </form>
+          </div>
+          <small>
+            Created: {{ task.created_time }}
+            {% if task.deadline %}
+              <span class="text-danger">Deadline: {{ task.deadline }}</span>
+            {% endif %}
+          </small>
+          <p>
+            <span class="text-muted">
+              Tags:
+              {% for tag in task.tags.all %}
+                {{ tag.title }}
+              {% endfor %}
+            </span>
+            <a class="link-primary text-decoration-none list-inline-item" href="{% url 'todo:task-update' pk=task.id %}">Update</a>
+            <a class="link-primary text-decoration-none list-inline-item" href="{% url 'todo:task-delete' pk=task.id %}">Delete</a>
+          </p>
+          <hr>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <p>There are no tasks in the todo list</p>
+    {% endif %}
+  </div>
+{% endblock %}
